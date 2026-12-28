@@ -3394,5 +3394,33 @@
  "📄 Načíst původní stranu skenu": [
   "📄 Load the original scan page",
   "📄 Originale Scanseite laden"
+ ],
+ "Stáhnout": [
+  "Download",
+  "Herunterladen"
+ ],
+ "Stáhne skeny, vyříznuté obrázky a přepis této knihy (Word, text a webová stránka) v jednom souboru ZIP": [
+  "Downloads the scans, cut-out images and transcription of this book (Word, text and web page) as one ZIP file",
+  "Lädt die Scans, ausgeschnittenen Bilder und die Transkription dieses Buches (Word, Text und Webseite) als eine ZIP-Datei herunter"
+ ],
+ "Stáhnout tuto knihu (skeny a přepis)": [
+  "Download this book (scans and transcription)",
+  "Dieses Buch herunterladen (Scans und Transkription)"
+ ],
+ "Připravuje se soubor ZIP se skeny a přepisem. Stáhne se do složky Stažené soubory.": [
+  "Preparing a ZIP file with the scans and transcription. It will be saved to your Downloads folder.",
+  "Eine ZIP-Datei mit Scans und Transkription wird vorbereitet. Sie wird im Ordner Downloads gespeichert."
+ ],
+ "stažení": [
+  "download",
+  "Download"
+ ],
+ "Jak si stáhnout zdrojovou knihu": [
+  "How to download a source book",
+  "Wie man ein Quellbuch herunterlädt"
+ ],
+ "Na rozcestníku klikněte u zdrojové knihy na <b>⬇ Stáhnout</b>, nebo v otevřené knize na <b>Nastavení zdrojové knihy → Stáhnout tuto knihu (skeny a přepis)</b>. Stáhne se jeden soubor ZIP do složky Stažené soubory. Uvnitř jsou původní skeny všech stran (složka <b>skeny</b>, číslované podle pořadí), vyříznuté obrázky (složka <b>obrazky</b>) a přepis jako dokument Word (<b>prepis.docx</b>), prostý text (<b>prepis.txt</b>) a webová stránka (<b>prepis.html</b>). Má-li kniha překlad, jsou tam i <b>preklad.docx</b>, <b>preklad.txt</b> a dvojjazyčná stránka. Soubor ZIP otevřete dvojklikem.": [
+  "On the start page click <b>⬇ Download</b> next to a source book, or in an open book click <b>Source book settings → Download this book (scans and transcription)</b>. One ZIP file is saved to your Downloads folder. It contains the original scans of all pages (folder <b>skeny</b>, numbered in order), the cut-out images (folder <b>obrazky</b>) and the transcription as a Word document (<b>prepis.docx</b>), plain text (<b>prepis.txt</b>) and a web page (<b>prepis.html</b>). If the book has a translation, <b>preklad.docx</b>, <b>preklad.txt</b> and a bilingual page are included too. Open the ZIP file by double-clicking it.",
+  "Klicken Sie auf der Startseite neben einem Quellbuch auf <b>⬇ Herunterladen</b> oder im geöffneten Buch auf <b>Einstellungen des Quellbuchs → Dieses Buch herunterladen (Scans und Transkription)</b>. Eine ZIP-Datei wird im Ordner Downloads gespeichert. Sie enthält die Originalscans aller Seiten (Ordner <b>skeny</b>, nach Reihenfolge nummeriert), die ausgeschnittenen Bilder (Ordner <b>obrazky</b>) und die Transkription als Word-Dokument (<b>prepis.docx</b>), als reinen Text (<b>prepis.txt</b>) und als Webseite (<b>prepis.html</b>). Hat das Buch eine Übersetzung, sind auch <b>preklad.docx</b>, <b>preklad.txt</b> und eine zweisprachige Seite enthalten. Öffnen Sie die ZIP-Datei per Doppelklick."
  ]
 }

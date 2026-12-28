@@ -5,6 +5,7 @@ Webový editor pro práci se starými tisky. Sken stránky je vlevo, přepsaný 
 Co umí:
 
 - **přidání zdrojové knihy** – fotografie stran nebo PDF (vykresluje se v prohlížeči), řazení tažením, otočení, mazání; text se čte v pozadí jazykovým modelem s viděním (rozpozná nadpisy, poznámky a polohu obrázků, které se samy vyříznou), záložně Tesseractem; znovu přečtení strany nebo stran bez textu,
+- **stažení zdrojové knihy** jedním souborem ZIP – původní skeny, vyříznuté obrázky a přepis (u přeložených knih i překlad) jako dokument Word, prostý text a webová stránka,
 - **MCP server** pro Claude (claude.ai i aplikace na počítači) a jiné MCP klienty – tajná adresa z Nastavení AI; nástroje list_books, list_pages, get_page (obrázek strany a text), set_page_text, update_block, search_text,
 - rozcestník **Moje knihy** – více rozepsaných knih, každá s vlastním textem, historií verzí a nastavením (titulní strana, tiráž, záhlaví a zápatí, obálka),
 - **originál a transkripce** vedle sebe, výřezy a narovnání obrázků, nový ořez z původní strany skenu, srovnání perspektivy za čtyři rohy, úpravy jasu, kontrastu a sytosti, vrácení původního textu odstavce a historie transkripce,

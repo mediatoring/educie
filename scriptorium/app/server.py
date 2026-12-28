@@ -23,6 +23,8 @@ from importer import Importer
 from mcp_server import MCP
 import rag
 import book_export
+import source_download
+import tempfile
 from library import Library, figure_caption, gallery
 from manuscript import Conflict, Manuscript, Manuscripts
 from settings import Settings
@@ -463,6 +465,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(list_books())
             if parts[:2] == ["api", "books"] and len(parts) == 4 and parts[3] == "history":
                 return self.send_json(book_history(book_dir(parts[2])))
+            if parts[:2] == ["api", "books"] and len(parts) == 4 and parts[3] == "download":
+                return self.send_book_zip(parts[2])
             if parts[:2] == ["api", "books"] and len(parts) == 4 and parts[3] == "ocr":
                 return self.send_json(IMPORTER.status(parts[2]))
             if parts[:2] == ["api", "books"] and len(parts) == 3:
@@ -734,6 +738,25 @@ class Handler(SimpleHTTPRequestHandler):
                 send({"type": "error", "text": f"Jazykový model teď neodpovídá ({e})."})
             except OSError:
                 pass
+
+    def send_book_zip(self, name):
+        """Source book as a ZIP: scans, cut-out images, transcription (and translation) as Word, text and web page."""
+        path = book_dir(name)
+        with open(os.path.join(path, "project.json"), encoding="utf-8") as f:
+            title = json.load(f).get("title") or name
+        base = re.sub(r"[^\w\-]+", "-", fold(title)).strip("-")[:60] or name
+        AUDIT.log("download", self.who(), key="book:" + name)
+        with tempfile.TemporaryFile() as tmp:
+            source_download.build(path, base, tmp, export_html)
+            size = tmp.tell()
+            tmp.seek(0)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Cache-Control", "private, no-store")
+            self.send_header("Content-Disposition", f'attachment; filename="{base}.zip"')
+            self.send_header("Content-Length", str(size))
+            self.end_headers()
+            shutil.copyfileobj(tmp, self.wfile, 1 << 20)
 
     def send_html(self, text, download=None):
         body = text.encode("utf-8")

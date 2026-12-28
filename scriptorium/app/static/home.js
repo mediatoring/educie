@@ -86,7 +86,8 @@ async function render() {
   });
 
   const src = $("#homeSources");
-  src.innerHTML = sources.map((s) => `<button class="home-source" data-id="${esc(s.id)}"><b>${esc(s.title)}</b><small>${s.pages} stran${s.ocr_running ? " · <span class=\"ocr-run\">čte se text…</span>" : s.empty ? ` · ${s.empty} bez textu` : ""}</small></button>`).join("")
+  src.innerHTML = sources.map((s) => `<div class="home-source-wrap"><button class="home-source" data-id="${esc(s.id)}"><b>${esc(s.title)}</b><small>${s.pages} stran${s.ocr_running ? " · <span class=\"ocr-run\">čte se text…</span>" : s.empty ? ` · ${s.empty} bez textu` : ""}</small></button>`
+    + `<a class="home-source-dl" href="api/books/${encodeURIComponent(s.id)}/download" download title="${esc(T("Stáhne skeny, vyříznuté obrázky a přepis této knihy (Word, text a webová stránka) v jednom souboru ZIP"))}">⬇ ${esc(T("Stáhnout"))}</a></div>`).join("")
     || '<p class="home-empty">Zatím žádná. Přidejte první knihu tlačítkem <b>Přidat zdrojovou knihu</b>.</p>';
   src.querySelectorAll(".home-source").forEach((btn) => btn.addEventListener("click", () => {
     try { localStorage.setItem("publisher.book", btn.dataset.id); } catch (e) { /* ignore */ }
@@ -155,7 +156,7 @@ $("#homeSettings").addEventListener("click", () => { if (window.openSettings) wi
 $("#bookSettingsBtn").addEventListener("click", openSettings);
 
 // ---------- access and change log ----------
-const EVENTS = { login: "přihlášení", "login-failed": "neúspěšné přihlášení", logout: "odhlášení", edit: "úprava" };
+const EVENTS = { login: "přihlášení", "login-failed": "neúspěšné přihlášení", logout: "odhlášení", edit: "úprava", download: "stažení" };
 const evLabel = (e) => (window.T ? T(EVENTS[e] || e) : EVENTS[e] || e);
 async function openAudit() {
   const [data, books, sources] = await Promise.all([
@@ -171,7 +172,7 @@ async function openAudit() {
   $("#auditList").innerHTML = data.items.length ? data.items.map((x) => {
     const d = new Date(x.t * 1000);
     const when = d.toLocaleDateString("cs-CZ") + " " + d.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" });
-    const what = x.ev === "edit" ? (names[x.key] || x.key || "") : (x.ev === "login-failed" ? x.detail || "" : "");
+    const what = x.ev === "edit" || x.ev === "download" ? (names[x.key] || x.key || "") : (x.ev === "login-failed" ? x.detail || "" : "");
     return `<div class="audit-row ev-${esc(x.ev)}"><b>${esc(when)}</b> <span>${esc(evLabel(x.ev))}${what ? " – " + esc(what) : ""}</span><small>${esc(who(x))}</small></div>`;
   }).join("") : esc(T("Zatím žádné záznamy."));
   $("#auditDlg").hidden = false;

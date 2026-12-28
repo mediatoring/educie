@@ -1118,6 +1118,16 @@ function init() {
     const mode = state.project.lang ? $("#exportMode").value : "orig";
     window.open(`api/export/${encodeURIComponent(state.bookId)}?mode=${mode}`, "_blank");
   });
+  $("#downloadBookBtn").addEventListener("click", async () => {
+    await save();
+    const a = document.createElement("a");
+    a.href = `api/books/${encodeURIComponent(state.bookId)}/download`;
+    a.download = "";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast(T("Připravuje se soubor ZIP se skeny a přepisem. Stáhne se do složky Stažené soubory."));
+  });
   document.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addTextBlock(b.dataset.add)));
   window.addEventListener("resize", applyZoom);
   // formatting bar (acts on the selected paragraph)
